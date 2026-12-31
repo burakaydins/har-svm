@@ -3,3 +3,8 @@
 __pycache__/
 UCI HAR Dataset/
 *.zip
+*.xcodeproj/
+.build/
+.swiftpm/
+build/
+Package.resolved
