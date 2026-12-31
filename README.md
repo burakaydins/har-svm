@@ -6,7 +6,7 @@ Eğitimde hiç görülmemiş 9 kişide sonuç: **RBF çekirdek ile %95,62**, **d
 
 > Depoda iki şey var: 561 öznitelikli asıl çalışma (`svm_har.py`) ve iPhone'da çalışan küçük sürümü (`ios/`).
 
-Ayrıntılı anlatım: [proje raporu ve sunumu (PDF)](rapor.pdf)
+Ayrıntılı anlatım: [proje raporu ve sunumu (PDF)](rapor.pdf) · [raporu indir](https://github.com/burakaydins/har-svm/raw/main/rapor.pdf)
 
 ## Veri
 
