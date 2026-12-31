@@ -1,0 +1,27 @@
+name: HAR
+options:
+  bundleIdPrefix: dev.burakaydin
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  HARCore:
+    path: HARCore
+targets:
+  HAR:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: HARCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.burakaydin.harsvm
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: 1
+        INFOPLIST_KEY_CFBundleDisplayName: Hareket
+        INFOPLIST_KEY_NSMotionUsageDescription: Yaptığınız aktiviteyi tanımak için hareket sensörleri kullanılır. Veri telefondan çıkmaz.
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
