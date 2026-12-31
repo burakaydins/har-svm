@@ -1,0 +1,14 @@
+{
+  "window_by_window": {
+    "six_class_accuracy": 0.9280660377358491,
+    "sit_stand_accuracy": 0.8785286569717707,
+    "sit_as_stand": 77,
+    "stand_as_sit": 51
+  },
+  "with_posture_memory": {
+    "six_class_accuracy": 0.8797169811320755,
+    "sit_stand_accuracy": 0.7382378100940975,
+    "sit_as_stand": 122,
+    "stand_as_sit": 170
+  }
+}
