@@ -4,7 +4,7 @@ Telefonun ivmeölçeri ve jiroskopu, o an yürüyor mu, merdiven mi çıkıyor, 
 
 Eğitimde hiç görülmemiş 9 kişide sonuç: **RBF çekirdek ile %95,62**, **doğrusal çekirdek ile %96,17** doğruluk.
 
-> Bu depo modeli eğiten ve değerlendiren Python kodunu içerir. İçinde henüz bir iOS uygulaması yok; aşağıdaki iOS bölümü modelin telefona nasıl taşınacağını anlatıyor.
+> Depoda iki şey var: 561 öznitelikli asıl çalışma (`svm_har.py`) ve iPhone'da çalışan küçük sürümü (`ios/`).
 
 Ayrıntılı anlatım: [proje raporu ve sunumu (PDF)](rapor.pdf)
 
@@ -66,24 +66,56 @@ Rastgele bölmede aynı kişinin örtüşen pencereleri hem eğitime hem teste d
 | Korelasyon filtresi (>0,95) | 253 | %94,30 |
 | PCA (%95 varyans) | 102 | %93,08 |
 
-## iOS tarafında nasıl çalışır?
+## iPhone uygulaması
 
 ```
-CoreMotion (50 Hz)  →  128 örneklik pencere  →  561 öznitelik  →  ölçekleme  →  SVM  →  aktivite
+CoreMotion (50 Hz) → 128 örneklik pencere → 117 öznitelik → doğrusal SVM → aktivite
 ```
 
-1. **Sensör:** `CMMotionManager` ile 50 Hz veri alınır. `deviceMotion`, yerçekimi ve kullanıcı ivmesini ayrı verir. Veri setindeki filtreler farklı olduğu için eğitimdekiyle aynı ön işlemeyi uygulamak gerekir.
-2. **Öznitelik:** En zor kısım burası. 561 özniteliğin Swift'te (Accelerate / vDSP ile FFT) veri setindekiyle aynı şekilde hesaplanması gerekiyor. Daha pratik yol, az sayıda öznitelik seçip modeli onlarla yeniden eğitmek.
-3. **Model:** Doğrusal SVM telefon için uygun aday. scikit-learn'ün `SVC` sınıfı 6 sınıf için 15 ikili karar kurar, yani 15 × 561 ağırlık ve 15 sabit; `Float` olarak yaklaşık 34 KB. Swift'te 15 iç çarpım ve oylama ile yazılabilir. RBF modeli 1115 destek vektörü sakladığı için birkaç MB tutar.
-4. **Gizlilik:** Hesap telefonda yapılır, hareket verisinin sunucuya gitmesi gerekmez.
+561 özniteliği Swift'te birebir hesaplamak yerine ham sinyalden 117 basit öznitelik çıkardım. Aynı formüller `features.py` ve `Features.swift` içinde yazılı, testler ikisinin aynı sayıyı verdiğini kontrol ediyor.
 
-Kullanım fikirleri: gün içinde ne kadar hareketsiz kalındığını gösteren bir sağlık uygulaması, rehabilitasyon takibi, yaşlı bakımında uzun hareketsizlik uyarısı.
+| Model (9 yeni kişi) | Doğruluk |
+|---|---|
+| 561 öznitelik, doğrusal | %96,17 |
+| 117 öznitelik, RBF | %93,79 |
+| **117 öznitelik, doğrusal (uygulamadaki)** | **%92,77** |
+
+Model 6 × 117 ağırlık, 6 sabit ve ölçekleme değerlerinden oluşuyor (19 KB JSON). Uygulamada canlı tanıma, günlük süreler, etiketli veri kaydı ve sensörsüz cihaz için demo modu var.
+
+```bash
+cd ios && xcodegen generate && open HAR.xcodeproj
+```
+
+```bash
+cd ios/HARCore && swift test
+```
+
+Modeli yeniden eğitmek için: `python train_ios.py "UCI HAR Dataset"`
+
+**Henüz gerçek iPhone'da doğrulanmadı.** Simülatörde hareket sensörü yok, orada yalnızca demo modu denendi. Eğitim verisi Android telefondan ve gürültü filtresinden geçmiş; iOS'ta eksen yönleri ve filtre farkı sonucu düşürebilir.
+
+### Kendi verinle sınamak
+
+Uygulamanın "Kayıt" sekmesinde aktivite ve telefonun yerini (bel, cep, el) seçip kayıt al, CSV'leri bilgisayara gönder:
+
+```bash
+python evaluate_recordings.py kayitlar/
+```
+
+## Oturma ve ayakta durma: işe yaramayan iki deneme
+
+| Deneme | Sonuç |
+|---|---|
+| Son k pencerenin skorlarını ortalamak | Eğitim kümesindeki çapraz geçerlemede k arttıkça doğruluk düştü (%91,4 → %86,7). Uygulamada k=1. |
+| [HAPT](https://archive.ics.uci.edu/dataset/341) (CC BY 4.0) ile geçişleri öğrenip son duruşu hatırlamak | Oturma/ayakta durma doğruluğu %87,9'dan %73,8'e düştü (`posture_hapt.py`). |
+
+İkinci denemede muhtemel neden, yanlış tanınan tek bir geçişin sonraki pencereleri yanlış duruşa kilitlemesi. Bunu ayrıca ölçmedim.
 
 ## Sıradaki adımlar
 
-- Az öznitelikli modeli eğitip Swift'e taşımak
-- iPhone'da, telefon cepte ve eldeyken veri toplayıp doğrulamak
-- Oturma / ayakta durma için önceki pencereleri de hesaba katmak
+- Gerçek iPhone'da bel, cep ve el için veri toplayıp ölçmek
+- Gerekirse bu verilerle modeli yeniden eğitmek
+- Duruş için ikinci bir bilgi kaynağı (örneğin Apple Watch) denemek
 
 ## Kaynak
 
