@@ -120,3 +120,7 @@ python evaluate_recordings.py kayitlar/
 ## Kaynak
 
 D. Anguita, A. Ghio, L. Oneto, X. Parra, J. L. Reyes-Ortiz, "A Public Domain Dataset for Human Activity Recognition Using Smartphones", ESANN 2013.
+
+## Lisans
+
+Kod [MIT lisansı](LICENSE) ile paylaşılıyor. `ios/` altındaki örnek pencereler UCI HAR veri setinden alınmıştır ve o veri setinin CC BY 4.0 lisansına tabidir.
