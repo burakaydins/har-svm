@@ -6,6 +6,8 @@ Eğitimde hiç görülmemiş 9 kişide sonuç: **RBF çekirdek ile %95,62**, **d
 
 > Bu depo modeli eğiten ve değerlendiren Python kodunu içerir. İçinde henüz bir iOS uygulaması yok; aşağıdaki iOS bölümü modelin telefona nasıl taşınacağını anlatıyor.
 
+Ayrıntılı anlatım: [proje raporu ve sunumu (PDF)](rapor.pdf)
+
 ## Veri
 
 [UCI HAR](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) (CC BY 4.0): 30 gönüllü, belde taşınan bir akıllı telefon, 50 Hz örnekleme. Sinyaller 2,56 saniyelik (128 örnek), %50 örtüşen pencerelere bölünmüş ve her pencereden 561 öznitelik çıkarılmış. Toplam 10.299 pencere, 6 sınıf: yürüme, merdiven çıkma, merdiven inme, oturma, ayakta durma, uzanma.
